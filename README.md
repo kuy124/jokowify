@@ -73,6 +73,7 @@ server.mjs        server statis tanpa dependensi
   - `samples/batik.jpg`: oleh Fpangestuphotographer, CC BY-SA 4.0.
 - **Font**: Anton, Instrument Serif, Space Mono, SIL Open Font License 1.1.
 - **Algoritma**: terinspirasi oleh [Spu7Nix/obamify](https://github.com/Spu7Nix/obamify) (MIT).
+- **Lisensi**: MIT, lihat [LICENSE](LICENSE).
 
 ---
 
@@ -143,3 +144,4 @@ server.mjs        zero-dependency static server
   - `samples/batik.jpg`: by Fpangestuphotographer, CC BY-SA 4.0.
 - **Fonts**: Anton, Instrument Serif, Space Mono, SIL Open Font License 1.1.
 - **Algorithm**: inspired by [Spu7Nix/obamify](https://github.com/Spu7Nix/obamify) (MIT).
+- **License**: MIT, see [LICENSE](LICENSE).
