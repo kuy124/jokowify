@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JOKOWI-FY · Susun Ulang Piksel Foto</title>
+<meta name="description" content="Susun ulang piksel foto Anda sendiri hingga menyerupai potret Joko Widodo. Setiap piksel hasil berasal dari foto Anda.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23111'/%3E%3Cg fill='%23f2f2f2'%3E%3Crect x='8' y='2' width='4' height='4'/%3E%3Crect x='14' y='2' width='4' height='4'/%3E%3Crect x='20' y='2' width='4' height='4'/%3E%3Crect x='2' y='8' width='4' height='4'/%3E%3Crect x='8' y='8' width='4' height='4'/%3E%3Crect x='14' y='8' width='4' height='4'/%3E%3Crect x='20' y='8' width='4' height='4'/%3E%3Crect x='26' y='8' width='4' height='4'/%3E%3Crect x='2' y='14' width='4' height='4'/%3E%3Crect x='14' y='14' width='4' height='4'/%3E%3Crect x='26' y='14' width='4' height='4'/%3E%3Crect x='2' y='20' width='4' height='4'/%3E%3Crect x='8' y='20' width='4' height='4'/%3E%3Crect x='14' y='20' width='4' height='4'/%3E%3Crect x='20' y='20' width='4' height='4'/%3E%3Crect x='26' y='20' width='4' height='4'/%3E%3Crect x='8' y='26' width='4' height='4'/%3E%3Crect x='20' y='26' width='4' height='4'/%3E%3C/g%3E%3Cg fill='%238a8a8a'%3E%3Crect x='2' y='2' width='4' height='4'/%3E%3Crect x='26' y='26' width='4' height='4'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="masthead">
+  <div class="masthead-title">
+    <h1>JOKOWI<span>-</span>FY</h1>
+    <p class="masthead-sub" data-i18n="subtitle">Susun ulang piksel foto Anda hingga menyerupai potret Joko Widodo.</p>
+  </div>
+  <nav class="masthead-nav" aria-label="Pilihan bahasa">
+    <div class="segmented lang-switch" role="radiogroup" aria-label="Bahasa">
+      <button type="button" role="radio" aria-checked="true" data-lang="id">ID</button>
+      <button type="button" role="radio" aria-checked="false" data-lang="en">EN</button>
+    </div>
+  </nav>
+</header>
+
+<main class="layout">
+  <aside class="rail">
+    <section class="panel">
+      <h2><span class="num">01</span> <span data-i18n="step1">Pilih Foto</span></h2>
+      <div id="dropzone" class="dropzone" tabindex="0" role="button" aria-label="Unggah foto: klik atau jatuhkan berkas">
+        <p class="dz-main" data-i18n="dzMain">Jatuhkan foto di sini</p>
+        <p class="dz-sub" data-i18n="dzSub">klik untuk pilih · tempel dari clipboard</p>
+      </div>
+      <input id="file" type="file" accept="image/*" hidden>
+      <div class="samples" id="samples" aria-label="Foto contoh"></div>
+    </section>
+
+    <section class="panel">
+      <h2><span class="num">02</span> <span data-i18n="step2">Jalankan</span></h2>
+      <div class="actions-primary">
+        <button id="run" class="btn primary" type="button" disabled data-i18n="run">Proses Foto</button>
+        <button id="cancel" class="btn" type="button" hidden data-i18n="cancel">Batal</button>
+      </div>
+      <div class="actions secondary">
+        <button id="replay" class="btn" type="button" disabled data-i18n="replay">Putar Ulang</button>
+        <button id="download" class="btn" type="button" disabled data-i18n="download">Unduh PNG</button>
+      </div>
+    </section>
+
+    <details class="panel details-panel" id="crop-details">
+      <summary>
+        <span class="summary-title"><span class="num">03</span> <span data-i18n="cropTitle">Potong Foto (1:1)</span></span>
+        <span class="summary-toggle" aria-hidden="true"></span>
+      </summary>
+      <div class="details-body">
+        <div class="crop-preview-wrap">
+          <canvas id="crop-preview" width="360" height="360" aria-label="Pratinjau potongan persegi"></canvas>
+          <span class="crop-tag">1:1</span>
+          <span class="crop-empty" id="crop-empty" data-i18n="cropEmpty">BELUM ADA FOTO</span>
+        </div>
+        <div class="field">
+          <label for="crop-x" data-i18n="shiftX">Geser X</label>
+          <input id="crop-x" type="range" min="-1" max="1" step="0.01" value="0" disabled>
+          <output id="crop-x-out" for="crop-x">0.00</output>
+        </div>
+        <div class="field">
+          <label for="crop-y" data-i18n="shiftY">Geser Y</label>
+          <input id="crop-y" type="range" min="-1" max="1" step="0.01" value="0" disabled>
+          <output id="crop-y-out" for="crop-y">0.00</output>
+        </div>
+        <div class="field">
+          <label for="crop-scale" data-i18n="zoom">Perbesar</label>
+          <input id="crop-scale" type="range" min="1" max="4" step="0.01" value="1" disabled>
+          <output id="crop-scale-out" for="crop-scale">1.00×</output>
+        </div>
+        <button id="crop-reset" class="link-btn" type="button" disabled data-i18n="cropReset">Reset potongan</button>
+      </div>
+    </details>
+
+    <details class="panel details-panel" id="params-details">
+      <summary>
+        <span class="summary-title"><span class="num">04</span> <span data-i18n="paramsTitle">Pengaturan</span></span>
+        <span class="summary-toggle" aria-hidden="true"></span>
+      </summary>
+      <div class="details-body">
+        <div class="field">
+          <label for="res" data-i18n="resLabel">Resolusi</label>
+          <input id="res" type="range" min="64" max="256" step="16" value="128">
+          <output id="res-out" for="res">128×128</output>
+        </div>
+        <p class="hint" id="res-hint">16.384 piksel · semua piksel foto asli dipakai sekali</p>
+        <div class="field">
+          <label for="prox" data-i18n="proxLabel">Kedekatan</label>
+          <input id="prox" type="range" min="0" max="50" step="1" value="13">
+          <output id="prox-out" for="prox">13</output>
+        </div>
+        <p class="hint" data-i18n="proxHint">Seberapa banyak susunan asli foto dipertahankan. 0 = paling mirip · 13 = default · 50 = piksel hampir tidak bergeser.</p>
+        <div class="field-row">
+          <span class="field-label" data-i18n="algoLabel">Algoritma</span>
+          <div class="segmented" role="radiogroup" aria-label="Algoritma">
+            <button type="button" role="radio" aria-checked="true" data-algo="fast" data-i18n="algoFast">Cepat</button>
+            <button type="button" role="radio" aria-checked="false" data-algo="exact" data-i18n="algoExact">Akurat</button>
+          </div>
+        </div>
+        <p class="hint" id="algo-hint">Cepat: pencarian tukar acak, ~1–2 detik di 128².</p>
+      </div>
+    </details>
+  </aside>
+
+  <section class="stage-col" aria-label="Hasil">
+    <div class="stage-head">
+      <span class="stage-label" id="stage-label">PANDUAN TARGET</span>
+      <span class="stage-dims" id="stage-dims">128 × 128</span>
+    </div>
+    <div class="stage-frame">
+      <canvas id="stage" width="128" height="128" role="img" aria-label="Potret susunan ulang piksel"></canvas>
+      <div class="stage-overlay" id="stage-overlay">
+        <strong data-i18n="overlayTitle">PANDUAN TARGET</strong>
+        <span data-i18n="overlaySub">pilih atau jatuhkan foto</span>
+      </div>
+    </div>
+    <div class="stage-bar">
+      <div class="progress"><div id="progress-fill" class="progress-fill"></div></div>
+      <div class="stage-meta">
+        <span id="status" aria-live="off">MENUNGGU FOTO</span>
+        <span id="stats"></span>
+      </div>
+      <p class="provenance" id="provenance" hidden></p>
+    </div>
+    <p class="stage-note" data-i18n="stageNote">Potret ini adalah permutasi: setiap piksel hasil adalah piksel dari foto Anda yang dipindahkan posisinya. Foto Jokowi hanya menjadi panduan warna, tidak ada pikselnya yang masuk ke hasil.</p>
+    <p class="credit" data-i18n="credit">Panduan potret: Joko Widodo (2019, domain publik) · Terinspirasi oleh obamify (MIT)</p>
+  </section>
+</main>
+<span id="announce" class="sr-only" aria-live="polite"></span>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

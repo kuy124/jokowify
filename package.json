@@ -1,0 +1,11 @@
+{
+  "name": "jokowify",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Rearrange any photo's own pixels into a portrait that resembles Joko Widodo.",
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test engine.test.mjs"
+  }
+}
